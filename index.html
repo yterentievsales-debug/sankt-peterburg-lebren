@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow" data-publish>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Лебрен · Ремонт и дизайн интерьеров</title>
+<meta name="description" content="Ремонт квартир и студий под ключ и дизайн-проекты с чертежами для строителей. Цены на сайте, консультация по телефону или в мессенджере.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ремонт и дизайн квартир в Санкт-Петербурге">
+<meta property="og:description" content="Ремонт квартир и студий под ключ и дизайн-проекты с чертежами для строителей. Цены на сайте, консультация по телефону или в мессенджере.">
+<meta property="og:image" content="assets/hero.webp">
+<link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%276%27 y=%276%27 width=%2720%27 height=%2720%27 rx=%275%27 fill=%27%232c6a4e%27/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/wixmadefordisplay-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/golostext-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+:root { --c-canvas: #eef0ee; --c-surface: #ffffff; --c-ink: #171b1a; --c-ink-soft: #5f6a66; --c-accent: #2c6a4e; --c-accent-ink: #eef8f1; --c-accent-deep: #2c6a4e; --f-display: "Wix Madefor Display", "Segoe UI", system-ui, sans-serif; --f-text: "Golos Text", "Segoe UI", system-ui, sans-serif; --h1k: 0.66; }
+</style>
+<link rel="stylesheet" href="style-lite.css">
+<style>
+/* ---- виджет-сотрудник: отвечаем сразу, круглосуточно ------------------- */
+.agent { position: fixed; right: clamp(12px, 2vw, 28px); bottom: clamp(12px, 2.4vh, 28px); z-index: 60;
+  display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--c-ink); }
+.agent__bubble { display: grid; gap: 2px; padding: 10px 16px; border-radius: 16px 16px 4px 16px;
+  background: var(--c-surface); box-shadow: 0 10px 30px rgb(0 0 0 / .45), 0 0 0 1px rgb(255 255 255 / .08);
+  font-family: var(--f-text); line-height: 1.25; max-width: 15rem;
+  opacity: 0; transform: translateY(8px); animation: agent-in .5s 1.4s cubic-bezier(.2,.7,.2,1) forwards; }
+.agent__bubble b { font-size: .95rem; font-weight: 700; }
+.agent__bubble span { font-size: .8rem; color: var(--c-ink-soft); }
+.agent__photo { position: relative; flex: none; width: 64px; height: 64px; border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--c-accent), 0 10px 26px rgb(0 0 0 / .45); transition: transform .2s ease-out; }
+.agent__photo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+.agent__photo::before { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid var(--c-accent);
+  animation: agent-pulse 2.6s ease-out infinite; pointer-events: none; }
+.agent__photo i { position: absolute; right: 1px; bottom: 1px; width: 15px; height: 15px; border-radius: 50%;
+  background: #2fbf5b; box-shadow: 0 0 0 3px var(--c-surface); }
+.agent:hover .agent__photo, .agent:focus-visible .agent__photo { transform: scale(1.05); }
+.agent:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 4px; border-radius: 40px; }
+@keyframes agent-in { to { opacity: 1; transform: none; } }
+@keyframes agent-pulse { 0% { opacity: .8; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.35); } }
+.agent__photo b { display: none; position: absolute; left: 50%; bottom: -9px; transform: translateX(-50%); padding: 1px 6px; border-radius: 8px;
+  background: var(--c-accent); color: var(--c-accent-ink); font: 700 10px/1.4 var(--f-text); white-space: nowrap; }
+@media (max-width: 640px) {
+  .agent { bottom: calc(80px + env(safe-area-inset-bottom)); }
+  .agent__bubble { display: none; }
+  .agent__photo { width: 54px; height: 54px; }
+  .agent__photo i { right: -2px; bottom: auto; top: 0; width: 13px; height: 13px; }
+  .agent__photo b { display: block; }
+}
+.agent { transition: opacity .25s ease-out, transform .25s ease-out; }
+.agent.is-away { opacity: 0; transform: translateY(10px); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .agent__bubble { animation: none; opacity: 1; transform: none; } .agent__photo::before { animation: none; opacity: 0; } }
+/* ---- правки Юрия 08.10.2026 --------------------------------------------- */
+/* заголовок первого экрана: слова не переносятся и не рвутся, слова с дефисом не разрываются */
+.s-hero h1 { hyphens: none; -webkit-hyphens: none; overflow-wrap: normal; word-break: normal; }
+.s-hero h1 .nb { white-space: nowrap; }
+/* верхняя шапка (имя компании, телефон, кнопка) крупнее на 25 % */
+.s-bar { padding-top: 12px; padding-bottom: 12px; }
+.s-bar__brand { font-size: 1.25rem; min-height: 48px; }
+.s-bar__tel { font-size: 1.2rem; }
+.s-bar .s-btn--sm { font-size: 1.05rem; min-height: 46px; }
+@media (max-width: 640px) {
+  .s-bar__brand { font-size: 1.15rem; }
+  .s-bar .s-btn--sm { font-size: .98rem; min-height: 44px; padding: 0 1em; }
+}
+</style>
+</head>
+<body class="s-lite" id="top" data-wa="78125092722" data-tg="" data-max="">
+<header class="s-bar" data-s-bar>
+  <a class="s-bar__brand" href="#top"><i aria-hidden="true"></i>Лебрен</a>
+  <div class="s-bar__right">
+    <a class="s-bar__tel" href="tel:+78125092722">+7 (812) 509-27-22</a>
+    <a class="s-btn s-btn--sm" href="#contacts">Записаться</a>
+  </div>
+</header>
+<main>
+  <section class="s-hero">
+    <div class="s-hero__text">
+      <p class="s-eyebrow">Ремонт под ключ и дизайн-проекты · Санкт-Петербург</p>
+      <h1>Ремонт и дизайн квартир в <span class="nb">Санкт-Петербурге</span></h1>
+      <p class="s-lead">Ремонт квартир и студий под ключ и дизайн-проекты с чертежами для строителей. Цены на сайте, консультация по телефону или в мессенджере.</p>
+      <div class="s-actions"><a class="s-btn" href="#contacts">Обсудить ремонт</a><a class="s-link" href="#prices">Цены</a></div>
+    </div>
+    <figure class="s-hero__img"><img class="" src="assets/hero.webp" alt="Кухня-гостиная с жёлтым диваном после ремонта" decoding="async" style="object-position:50% 50%" fetchpriority="high"></figure>
+  </section>
+
+  <ul class="s-facts"><li>Ремонт квартир и студий под ключ</li><li>Дизайн-проект: эскизный, стандартный, полный</li><li>Смету составляем и объясняем, из чего складывается сумма</li></ul>
+
+  <section class="s-section" id="prices">
+    <header class="s-section__head"><h2>Цены</h2><p>Ориентиры по стоимости ремонта под ключ. Точную смету составляем после обсуждения задачи.</p></header>
+    <div class="s-board"><div class="s-board__group">
+      <h3 class="s-board__title">Ремонт под ключ</h3>
+      <ul class="s-board__list">
+        <li class="s-board__row"><span class="s-board__name">Ремонт студии под ключ</span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">950 000 ₽</span></li>
+        <li class="s-board__row"><span class="s-board__name">Ремонт однокомнатной квартиры под ключ</span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">1 100 000 ₽</span></li>
+        <li class="s-board__row"><span class="s-board__name">Ремонт двухкомнатной квартиры</span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">1 700 000 ₽</span></li>
+        <li class="s-board__row"><span class="s-board__name">Ремонт трёхкомнатной квартиры под ключ</span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">2 400 000 ₽</span></li>
+      </ul>
+    </div>
+<div class="s-board__group">
+      <h3 class="s-board__title">По площади</h3>
+      <ul class="s-board__list">
+        <li class="s-board__row"><span class="s-board__name">Ремонт квартиры 50 кв. м под ключ</span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">1 250 000 ₽</span></li>
+        <li class="s-board__row"><span class="s-board__name">Ремонт квартиры 70 кв. м под ключ</span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">1 700 000 ₽</span></li>
+        <li class="s-board__row"><span class="s-board__name">Ремонт квартиры 100 кв. м под ключ</span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">2 400 000 ₽</span></li>
+      </ul>
+    </div>
+<div class="s-board__group">
+      <h3 class="s-board__title">Дизайн-проект</h3>
+      <ul class="s-board__list">
+        <li class="s-board__row"><span class="s-board__name">Эскизный дизайн-проект</span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">уточнить</span></li>
+        <li class="s-board__row"><span class="s-board__name">Стандартный дизайн-проект</span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">уточнить</span></li>
+        <li class="s-board__row"><span class="s-board__name">Полный дизайн-проект</span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">уточнить</span></li>
+      </ul>
+    </div></div>
+    <p class="s-note">Нужной услуги нет в списке – напишите или позвоните, назовём стоимость.</p>
+  </section>
+
+  <section class="s-section">
+    <header class="s-section__head"><h2>Как проходит</h2></header>
+    <ol class="s-steps">
+      <li class="s-steps__item"><span class="s-steps__n">01</span><h3>Написали или позвонили</h3><p>По телефону или в мессенджере.</p></li>
+      <li class="s-steps__item"><span class="s-steps__n">02</span><h3>Обсудили задачу</h3><p>Рассказываете, что хотите сделать в квартире.</p></li>
+      <li class="s-steps__item"><span class="s-steps__n">03</span><h3>Согласовали работы</h3><p>Обсуждаем состав работ и стоимость.</p></li>
+      <li class="s-steps__item"><span class="s-steps__n">04</span><h3>Договорились о сроках</h3><p>Определяем, когда начинаем и сколько это займёт.</p></li>
+    </ol>
+  </section>
+
+  <section class="s-photos" aria-label="Фото"><figure><img class="" src="assets/design.webp" alt="Визуализация гостиной с обеденной группой из дизайн-проекта" loading="lazy" decoding="async" style="object-position:50% 50%"><figcaption>Дизайн-проект</figcaption></figure><figure><img class="" src="assets/kitchen.webp" alt="Угловая кухня с белыми фасадами после ремонта" loading="lazy" decoding="async" style="object-position:50% 50%"><figcaption>Кухня</figcaption></figure><figure><img class="" src="assets/bath.webp" alt="Ванная со стеклянной душевой и круглым зеркалом" loading="lazy" decoding="async" style="object-position:50% 50%"><figcaption>Ванная</figcaption></figure></section>
+
+  <section class="s-section">
+    <header class="s-section__head"><h2>Что здесь есть</h2></header>
+    <ul class="s-promises">
+      <li><h3>Ремонт под ключ</h3><p>Квартиры и студии, в том числе вместе с дизайн-проектом.</p></li>
+      <li><h3>Дизайн-проект</h3><p>Планировка, зонирование и полный пакет чертежей для строителей.</p></li>
+      <li><h3>Понятная смета</h3><p>Объясняем, откуда и из чего берётся сумма.</p></li>
+      <li><h3>Порядок</h3><p>Соблюдаем закон тишины и убираем квартиру после ремонта.</p></li>
+    </ul>
+  </section>
+
+  <section class="s-section">
+    <header class="s-section__head s-section__head--reviews"><h2>Отзывы с Яндекс.Карт</h2><p class="s-reviews__rating"><span class="s-reviews__num">4,3</span><span class="s-reviews__stars" style="--r: 4.3" aria-label="рейтинг 4,3 из 5"></span><span class="s-reviews__count">48 отзывов</span><a class="s-reviews__all" href="https://yandex.ru/maps/org/lebren/189787231507/reviews/" target="_blank" rel="noopener">Читать все отзывы на Яндекс.Картах</a></p></header>
+    <ul class="s-reviews">
+      <li><blockquote>«Обратилась к команде за дизайн-проектом небольшой студии. Специалисты предложили интересные идеи, грамотно зонировали пространство, что для меня было очень важно и подготовили полный пакт чертежей для строителей. Работали оперативно и профессионально»</blockquote><p class="s-reviews__who">Елизавета · 28 ноября 2025</p></li>
+      <li><blockquote>«Заказывали ремонт под ключ. Смета фиксированная и не растет по ходу работы. Мастера культурные и закон тишины соблюдали, поэтому скандалов с соседями не было. После ремонта квартиру убрали. Мы довольны, все отлично сделали.»</blockquote><p class="s-reviews__who">Анна Вдовина · 27 ноября 2024</p></li>
+      <li><blockquote>«Супер качественная работа в сроки. Умеют, практикуют. Материалы самые лучшие, мастера с опытом. Вторую квартиру делаем у них, проблем ноль, только удовольствие от результата.»</blockquote><p class="s-reviews__who">Егор Семенов · 17 декабря 2024</p></li>
+    </ul>
+    <p class="s-note">Отзывы с карточки на Яндекс.Картах, без правок.</p>
+  </section>
+
+  <section class="s-section" id="contacts">
+    <header class="s-section__head"><h2>Контакты</h2></header>
+    <div class="s-contacts">
+      <dl>
+        <div><dt>Адрес</dt><dd>Малая Морская ул., 11, Санкт-Петербург, Санкт-Петербург</dd></div>
+        <div><dt>Часы</dt><dd>Пн–Пт 9:00–18:00, Сб–Вс выходной</dd></div>
+        <div><dt>Телефон</dt><dd><a href="tel:+78125092722">+7 (812) 509-27-22</a></dd></div>
+      </dl>
+      <div class="s-contacts__actions">
+        <a class="s-btn" href="tel:+78125092722">Позвонить</a>
+        <a class="s-btn s-btn--ghost" data-s-msg="whatsapp" href="#">WhatsApp</a>
+        
+      </div>
+    </div>
+  </section>
+</main>
+<!-- agent-widget -->
+<a class="agent" href="#widget" aria-label="Написать нам: отвечаем сразу, круглосуточно">
+  <span class="agent__bubble"><b>Отвечаем сразу</b><span>круглосуточно, администратор на связи</span></span>
+  <span class="agent__photo"><img src="assets/agent.webp" alt="" width="64" height="64" loading="lazy"><i aria-hidden="true"></i><b aria-hidden="true">24/7</b></span>
+</a>
+<!-- /agent-widget -->
+<footer class="s-foot"><p>Лебрен · Санкт-Петербург</p><p>Ремонт и дизайн интерьеров</p></footer>
+<script src="style.js" defer></script>
+<script>
+  // кружок менеджера прячется, пока на экране форма записи (не наезжает на неё)
+  (function () {
+    var a = document.querySelector('.agent'), w = document.getElementById('widget');
+    if (!a || !w || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (es) { a.classList.toggle('is-away', es[0].isIntersecting); }, { rootMargin: '0px 0px -90px 0px' }).observe(w);
+  })();
+</script>
+</body>
+</html>
