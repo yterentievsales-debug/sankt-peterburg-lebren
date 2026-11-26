@@ -19,6 +19,8 @@
 :root { --c-canvas: #eef0ee; --c-surface: #ffffff; --c-ink: #171b1a; --c-ink-soft: #5f6a66; --c-accent: #2c6a4e; --c-accent-ink: #eef8f1; --c-accent-deep: #2c6a4e; --f-display: "Wix Madefor Display", "Segoe UI", system-ui, sans-serif; --f-text: "Golos Text", "Segoe UI", system-ui, sans-serif; --h1k: 0.66; }
 </style>
 <link rel="stylesheet" href="style-lite.css">
+<link rel="stylesheet" href="booking.css">
+<link rel="stylesheet" href="ai-consultant.css">
 <style>
 /* ---- виджет-сотрудник: отвечаем сразу, круглосуточно ------------------- */
 .agent { position: fixed; right: clamp(12px, 2vw, 28px); bottom: clamp(12px, 2.4vh, 28px); z-index: 60;
@@ -43,14 +45,15 @@
 .agent__photo b { display: none; position: absolute; left: 50%; bottom: -9px; transform: translateX(-50%); padding: 1px 6px; border-radius: 8px;
   background: var(--c-accent); color: var(--c-accent-ink); font: 700 10px/1.4 var(--f-text); white-space: nowrap; }
 @media (max-width: 640px) {
-  .agent { bottom: calc(80px + env(safe-area-inset-bottom)); }
+  .agent { bottom: calc(16px + env(safe-area-inset-bottom)); }
   .agent__bubble { display: none; }
   .agent__photo { width: 54px; height: 54px; }
   .agent__photo i { right: -2px; bottom: auto; top: 0; width: 13px; height: 13px; }
   .agent__photo b { display: block; }
 }
 .agent { transition: opacity .25s ease-out, transform .25s ease-out; }
-.agent.is-away { opacity: 0; transform: translateY(10px); pointer-events: none; }
+.agent.is-away, .agent.is-away-ai { opacity: 0; transform: translateY(10px); pointer-events: none; }
+.agent.is-quiet .agent__bubble { animation: none; opacity: 0; transform: translateY(8px); pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .agent__bubble { animation: none; opacity: 1; transform: none; } .agent__photo::before { animation: none; opacity: 0; } }
 /* ---- правки Юрия 08.10.2026 --------------------------------------------- */
 /* заголовок первого экрана: слова не переносятся и не рвутся, слова с дефисом не разрываются */
@@ -72,7 +75,7 @@
   <a class="s-bar__brand" href="#top"><i aria-hidden="true"></i>Лебрен</a>
   <div class="s-bar__right">
     <a class="s-bar__tel" href="tel:+78125092722">+7 (812) 509-27-22</a>
-    <a class="s-btn s-btn--sm" href="#contacts">Записаться</a>
+    <a class="s-btn s-btn--sm" href="#booking">Записаться</a>
   </div>
 </header>
 <main>
@@ -81,7 +84,7 @@
       <p class="s-eyebrow">Ремонт под ключ и дизайн-проекты · Санкт-Петербург</p>
       <h1>Ремонт и дизайн квартир в <span class="nb">Санкт-Петербурге</span></h1>
       <p class="s-lead">Ремонт квартир и студий под ключ и дизайн-проекты с чертежами для строителей. Цены на сайте, консультация по телефону или в мессенджере.</p>
-      <div class="s-actions"><a class="s-btn" href="#contacts">Обсудить ремонт</a><a class="s-link" href="#prices">Цены</a></div>
+      <div class="s-actions"><a class="s-btn" href="#booking">Обсудить ремонт</a><a class="s-link" href="#prices">Цены</a></div>
     </div>
     <figure class="s-hero__img"><img class="" src="assets/hero.webp" alt="Кухня-гостиная с жёлтым диваном после ремонта" decoding="async" style="object-position:50% 50%" fetchpriority="high"></figure>
   </section>
@@ -140,14 +143,132 @@
     </ul>
   </section>
 
+  <!-- ИИ консультант: витрина с примером работы -->
+  <section class="s-ai" id="ai-consultant">
+    <div class="s-ai__grid">
+      <div class="s-ai__copy">
+        <p class="s-eyebrow">ИИ консультант</p>
+        <h2>Отвечает сразу, даже когда офис закрыт</h2>
+        <p>Анна знает прайс, форматы дизайн проекта и порядок работ. Считает ориентир по квартире, отвечает на вопросы и передаёт заявку администратору.</p>
+        <ul class="s-ai__list">
+          <li>Считает стоимость по прайсу сайта</li>
+          <li>Понимает свободный текст: «двушка 62 квадрата под ключ»</li>
+          <li>Собирает заявку и отправляет её в WhatsApp</li>
+        </ul>
+        <div class="s-ai__actions">
+          <button class="s-btn" type="button" data-open-ai>Попробовать диалог</button>
+          <a class="s-link s-link--light" href="#booking">Записаться на замер</a>
+        </div>
+        <p class="s-ai__fine">Демо: чат работает на базе знаний сайта, без внешних сервисов.</p>
+      </div>
+      <figure class="s-ai__demo" aria-label="Пример диалога с ИИ консультантом">
+        <div class="demo-head">
+          <img src="assets/agent.webp" alt="" width="36" height="36" loading="lazy">
+          <div><b>Анна</b><span><i aria-hidden="true"></i>ИИ консультант · онлайн</span></div>
+        </div>
+        <div class="demo-body">
+          <p class="demo-b">Здравствуйте! Подскажу по ремонту и дизайну. Сколько комнат в квартире?</p>
+          <p class="demo-u">Двушка, 62 квадрата. Хочу под ключ, с дизайном</p>
+          <p class="demo-b">Две комнаты под ключ: <b>от 1 700 000 ₽</b>. Дизайн проект считаем отдельно: планировка, визуализации и чертежи для строителей.</p>
+          <p class="demo-u">Когда сможете посмотреть?</p>
+          <p class="demo-b">Запишу на замер. Оставьте телефон, администратор согласует день и время.</p>
+          <div class="demo-lead">
+            <div class="demo-lead__top">Заявка на замер <span>№ ЛБ 2417</span></div>
+            <div class="demo-lead__row"><span>Квартира</span><b>2 комнаты, 62 м²</b></div>
+            <div class="demo-lead__row"><span>Работы</span><b>Ремонт и дизайн</b></div>
+            <div class="demo-lead__row demo-lead__row--total"><span>Ориентир</span><b>от 1 700 000 ₽</b></div>
+          </div>
+        </div>
+        <figcaption>Пример работы: так консультант считает по прайсу и передаёт заявку</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section class="s-section">
-    <header class="s-section__head s-section__head--reviews"><h2>Отзывы с Яндекс.Карт</h2><p class="s-reviews__rating"><span class="s-reviews__num">4,3</span><span class="s-reviews__stars" style="--r: 4.3" aria-label="рейтинг 4,3 из 5"></span><span class="s-reviews__count">48 отзывов</span><a class="s-reviews__all" href="https://yandex.ru/maps/org/lebren/189787231507/reviews/" target="_blank" rel="noopener">Читать все отзывы на Яндекс.Картах</a></p></header>
+    <header class="s-section__head s-section__head--reviews"><h2>Отзывы с Яндекс.Карт</h2><p class="s-reviews__rating"><span class="s-reviews__num">4,3</span><span class="s-reviews__stars" role="img" style="--r: 4.3" aria-label="рейтинг 4,3 из 5"></span><span class="s-reviews__count">48 отзывов</span><a class="s-reviews__all" href="https://yandex.ru/maps/org/lebren/189787231507/reviews/" target="_blank" rel="noopener">Читать все отзывы на Яндекс.Картах</a></p></header>
     <ul class="s-reviews">
       <li><blockquote>«Обратилась к команде за дизайн-проектом небольшой студии. Специалисты предложили интересные идеи, грамотно зонировали пространство, что для меня было очень важно и подготовили полный пакт чертежей для строителей. Работали оперативно и профессионально»</blockquote><p class="s-reviews__who">Елизавета · 28 ноября 2025</p></li>
       <li><blockquote>«Заказывали ремонт под ключ. Смета фиксированная и не растет по ходу работы. Мастера культурные и закон тишины соблюдали, поэтому скандалов с соседями не было. После ремонта квартиру убрали. Мы довольны, все отлично сделали.»</blockquote><p class="s-reviews__who">Анна Вдовина · 27 ноября 2024</p></li>
       <li><blockquote>«Супер качественная работа в сроки. Умеют, практикуют. Материалы самые лучшие, мастера с опытом. Вторую квартиру делаем у них, проблем ноль, только удовольствие от результата.»</blockquote><p class="s-reviews__who">Егор Семенов · 17 декабря 2024</p></li>
     </ul>
     <p class="s-note">Отзывы с карточки на Яндекс.Картах, без правок.</p>
+  </section>
+
+  <!-- Запись на замер -->
+  <section class="s-book" id="booking">
+    <div class="s-book__grid">
+      <div class="s-book__copy">
+        <p class="s-eyebrow">Запись</p>
+        <h2>Замер и точная смета</h2>
+        <p class="s-book__lead">Посмотрим квартиру, обсудим задачу и назовём точную сумму. Замер помогает не ошибиться в смете: видно состояние стен, стяжки и инженерии.</p>
+        <ol class="s-book__steps">
+          <li><b>1</b><span><strong>Оставляете заявку</strong>Выберите день и время, администратор подтвердит запись.</span></li>
+          <li><b>2</b><span><strong>Смотрим квартиру</strong>Обсуждаем планировку, материалы и объём работ.</span></li>
+          <li><b>3</b><span><strong>Получаете смету</strong>С составом работ и фиксированной суммой.</span></li>
+        </ol>
+        <p class="s-book__alt">Не знаете, с чего начать? <button type="button" class="s-book__ai" data-open-ai>Спросите ИИ консультанта</button>, он ответит сразу.</p>
+        <div class="s-book__trust">
+          <p><b>4,3 из 5</b> на Яндекс.Картах, 48 отзывов</p>
+          <p>Малая Морская ул., 11 · по будням с 9:00 до 18:00</p>
+          <p>Телефон <a href="tel:+78125092722">+7 812 509 27 22</a></p>
+        </div>
+      </div>
+      <div class="s-book__card">
+        <form class="bk" data-booking novalidate>
+          <fieldset class="bk__field">
+            <legend class="bk__legend">Что нужно</legend>
+            <div class="bk__chips">
+              <label><input type="radio" name="service" value="Ремонт под ключ" data-kind="remont" checked><span>Ремонт под ключ</span></label>
+              <label><input type="radio" name="service" value="Дизайн проект" data-kind="design"><span>Дизайн проект</span></label>
+              <label><input type="radio" name="service" value="Ремонт и дизайн проект" data-kind="both"><span>Ремонт и дизайн проект</span></label>
+              <label><input type="radio" name="service" value="Пока не решил" data-kind="none"><span>Пока не решил</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="bk__field">
+            <legend class="bk__legend">Квартира</legend>
+            <div class="bk__chips">
+              <label><input type="radio" name="rooms" value="Студия" data-rooms="studio" data-price="950000"><span>Студия</span></label>
+              <label><input type="radio" name="rooms" value="1 комната" data-rooms="1" data-price="1100000"><span>1 комната</span></label>
+              <label><input type="radio" name="rooms" value="2 комнаты" data-rooms="2" data-price="1700000"><span>2 комнаты</span></label>
+              <label><input type="radio" name="rooms" value="3 комнаты" data-rooms="3" data-price="2400000"><span>3 комнаты</span></label>
+              <label><input type="radio" name="rooms" value="Другая" data-rooms="other"><span>Другая</span></label>
+            </div>
+            <label class="bk__area"><span>Площадь, м² <i>необязательно</i></span><input type="number" name="area" inputmode="numeric" min="10" max="400" placeholder="Например, 62" aria-label="Площадь квартиры в квадратных метрах"></label>
+          </fieldset>
+          <div class="bk__when">
+            <fieldset class="bk__field">
+              <legend class="bk__legend">День</legend>
+              <div class="bk__chips" data-days></div>
+            </fieldset>
+            <fieldset class="bk__field">
+              <legend class="bk__legend">Время</legend>
+              <div class="bk__chips" data-times></div>
+            </fieldset>
+          </div>
+          <p class="bk__estimate"><span data-est-label>Ориентир по прайсу</span><b data-est-value>назовём после замера</b></p>
+          <div class="bk__row">
+            <label class="bk__input"><span>Имя</span><input type="text" name="name" autocomplete="name" placeholder="Как к вам обращаться" required><small class="bk__err-line" data-err="name"></small></label>
+            <label class="bk__input"><span>Телефон</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 921 425 65 43" required><small class="bk__err-line" data-err="phone"></small></label>
+          </div>
+          <label class="bk__input"><span>Комментарий <i>необязательно</i></span><textarea name="comment" rows="2" placeholder="Что важно учесть: сроки, планировка, материалы"></textarea></label>
+          <label class="bk__consent"><input type="checkbox" name="consent" required><span>Согласен на обработку персональных данных</span></label>
+          <small class="bk__err-line" data-err="consent"></small>
+          <button class="s-btn bk__submit" type="submit">Записаться на замер</button>
+          <p class="bk__hint">Перезвоним по будням с 9:00 до 18:00. Без навязчивых звонков.</p>
+          <details class="bk__policy"><summary>Политика обработки данных</summary><p>Данные из формы нужны только для записи на замер: имя, телефон и параметры квартиры получает администратор Лебрен. Передача третьим лицам не предусмотрена. Отозвать согласие можно по телефону +7 812 509 27 22.</p></details>
+        </form>
+        <div class="bk-ok" data-booking-ok hidden role="status">
+          <span class="bk-ok__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+          <h3>Заявка готова</h3>
+          <p>Осталось отправить её в WhatsApp: администратор увидит запись и подтвердит день и время.</p>
+          <dl class="bk-ok__sum" data-summary></dl>
+          <a class="s-btn bk-ok__send" data-wa href="#" target="_blank" rel="noopener">Отправить в WhatsApp</a>
+          <a class="s-btn s-btn--ghost" href="tel:+78125092722">Позвонить</a>
+          <button type="button" class="bk-ok__edit" data-edit>Изменить заявку</button>
+          <p class="bk-ok__note" data-ok-note>Если WhatsApp не открывается, позвоните: +7 812 509 27 22.</p>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="s-section" id="contacts">
@@ -159,27 +280,70 @@
         <div><dt>Телефон</dt><dd><a href="tel:+78125092722">+7 (812) 509-27-22</a></dd></div>
       </dl>
       <div class="s-contacts__actions">
-        <a class="s-btn" href="tel:+78125092722">Позвонить</a>
+        <a class="s-btn" href="#booking">Записаться на замер</a>
+        <a class="s-btn s-btn--ghost" href="tel:+78125092722">Позвонить</a>
         <a class="s-btn s-btn--ghost" data-s-msg="whatsapp" href="#">WhatsApp</a>
-        
       </div>
     </div>
   </section>
 </main>
+<!-- ИИ консультант: чат -->
+<div class="chat" id="ai" hidden>
+  <div class="chat__panel" role="dialog" aria-modal="false" aria-labelledby="chat-title">
+    <header class="chat__head">
+      <img src="assets/agent.webp" alt="" width="40" height="40">
+      <div class="chat__who">
+        <b id="chat-title">Анна <em>ИИ</em></b>
+        <span><i aria-hidden="true"></i>онлайн, отвечает сразу</span>
+      </div>
+      <div class="chat__btns">
+        <button type="button" data-chat-reset aria-label="Начать диалог заново" title="Начать заново">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        </button>
+        <button type="button" data-chat-close aria-label="Закрыть чат" title="Закрыть">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </header>
+    <div class="chat__body" data-chat-body aria-live="polite" aria-relevant="additions"></div>
+    <div class="chat__chips" data-chat-chips></div>
+    <form class="chat__form" data-chat-form>
+      <textarea rows="1" data-chat-input placeholder="Напишите вопрос" aria-label="Ваш вопрос" autocomplete="off"></textarea>
+      <button class="chat__send" type="submit" aria-label="Отправить сообщение">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
+      </button>
+    </form>
+    <p class="chat__note"><b>Демо:</b> ИИ консультант работает на базе знаний сайта</p>
+  </div>
+</div>
 <!-- agent-widget -->
-<a class="agent" href="#widget" aria-label="Написать нам: отвечаем сразу, круглосуточно">
-  <span class="agent__bubble"><b>Отвечаем сразу</b><span>круглосуточно, администратор на связи</span></span>
+<a class="agent" href="#booking" data-open-ai aria-controls="ai" aria-expanded="false" aria-label="Открыть чат: ИИ консультант отвечает сразу">
+  <span class="agent__bubble"><b>Отвечаем сразу</b><span>ИИ консультант круглосуточно</span></span>
   <span class="agent__photo"><img src="assets/agent.webp" alt="" width="64" height="64" loading="lazy"><i aria-hidden="true"></i><b aria-hidden="true">24/7</b></span>
 </a>
 <!-- /agent-widget -->
 <footer class="s-foot"><p>Лебрен · Санкт-Петербург</p><p>Ремонт и дизайн интерьеров</p></footer>
 <script src="style.js" defer></script>
+<script src="booking.js" defer></script>
+<script src="ai-consultant.js" defer></script>
 <script>
-  // кружок менеджера прячется, пока на экране форма записи (не наезжает на неё)
+  // кружок консультанта прячется, пока на экране форма записи или витрина ИИ
   (function () {
-    var a = document.querySelector('.agent'), w = document.getElementById('widget');
-    if (!a || !w || !('IntersectionObserver' in window)) return;
-    new IntersectionObserver(function (es) { a.classList.toggle('is-away', es[0].isIntersecting); }, { rootMargin: '0px 0px -90px 0px' }).observe(w);
+    var a = document.querySelector('.agent');
+    if (!a || !('IntersectionObserver' in window)) return;
+    var form = document.getElementById('booking'), ai = document.getElementById('ai-consultant');
+    if (form) new IntersectionObserver(function (es) { a.classList.toggle('is-away', es[0].isIntersecting); }, { rootMargin: '0px 0px -90px 0px' }).observe(form);
+    if (ai) new IntersectionObserver(function (es) { a.classList.toggle('is-away-ai', es[0].isIntersecting); }, { threshold: .35 }).observe(ai);
+    // подсказка не закрывает текст первого экрана: показываем её после блока фактов
+    var facts = document.querySelector('.s-facts');
+    var quiet = function () {
+      if (!facts) return;
+      var r = facts.getBoundingClientRect();
+      a.classList.toggle('is-quiet', r.bottom > innerHeight - 120);
+    };
+    addEventListener('scroll', quiet, { passive: true });
+    addEventListener('resize', quiet);
+    quiet();
   })();
 </script>
 </body>
