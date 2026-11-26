@@ -1,0 +1,31 @@
+/* Идеи для интерьера: четыре фото с подписями. */
+.s-gallery__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.s-gallery__grid li { min-width: 0; }
+.s-gallery__grid figure { margin: 0; }
+.s-gallery__grid img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--r);
+  background: var(--tint);
+}
+.s-gallery__grid figcaption {
+  margin-top: 9px;
+  font-size: .82rem;
+  line-height: 1.35;
+  color: var(--c-ink-soft);
+}
+@media (max-width: 860px) {
+  .s-gallery__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+}
+@media (max-width: 420px) {
+  .s-gallery__grid figcaption { font-size: .78rem; }
+}

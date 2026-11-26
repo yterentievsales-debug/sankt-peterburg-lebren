@@ -20,6 +20,7 @@
 </style>
 <link rel="stylesheet" href="style-lite.css">
 <link rel="stylesheet" href="booking.css">
+<link rel="stylesheet" href="gallery.css">
 <link rel="stylesheet" href="ai-consultant.css">
 <style>
 /* ---- виджет-сотрудник: отвечаем сразу, круглосуточно ------------------- */
@@ -52,7 +53,7 @@
   .agent__photo b { display: block; }
 }
 .agent { transition: opacity .25s ease-out, transform .25s ease-out; }
-.agent.is-away, .agent.is-away-ai { opacity: 0; transform: translateY(10px); pointer-events: none; }
+.agent.is-away { opacity: 0; transform: translateY(10px); pointer-events: none; }
 .agent.is-quiet .agent__bubble { animation: none; opacity: 0; transform: translateY(8px); pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .agent__bubble { animation: none; opacity: 1; transform: none; } .agent__photo::before { animation: none; opacity: 0; } }
 /* ---- правки Юрия 08.10.2026 --------------------------------------------- */
@@ -68,6 +69,10 @@
   .s-bar__brand { font-size: 1.15rem; }
   .s-bar .s-btn--sm { font-size: .98rem; min-height: 44px; padding: 0 1em; }
 }
+/* ---- правки 26.11.2026 --------------------------------------------------- */
+/* текст первого экрана поднят к верху, изображение и текст начинаются на одной линии */
+.s-hero { align-items: start; padding-top: clamp(16px, 2.5vw, 30px); }
+.s-hero__text { padding-top: 4px; }
 </style>
 </head>
 <body class="s-lite" id="top" data-wa="78125092722" data-tg="" data-max="">
@@ -90,109 +95,6 @@
   </section>
 
   <ul class="s-facts"><li>Ремонт квартир и студий под ключ</li><li>Дизайн-проект: эскизный, стандартный, полный</li><li>Смету составляем и объясняем, из чего складывается сумма</li></ul>
-
-  <section class="s-section" id="prices">
-    <header class="s-section__head"><h2>Цены</h2><p>Ориентиры по стоимости ремонта под ключ. Точную смету составляем после обсуждения задачи.</p></header>
-    <div class="s-board"><div class="s-board__group">
-      <h3 class="s-board__title">Ремонт под ключ</h3>
-      <ul class="s-board__list">
-        <li class="s-board__row"><span class="s-board__name">Ремонт студии под ключ</span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">950 000 ₽</span></li>
-        <li class="s-board__row"><span class="s-board__name">Ремонт однокомнатной квартиры под ключ</span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">1 100 000 ₽</span></li>
-        <li class="s-board__row"><span class="s-board__name">Ремонт двухкомнатной квартиры</span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">1 700 000 ₽</span></li>
-        <li class="s-board__row"><span class="s-board__name">Ремонт трёхкомнатной квартиры под ключ</span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">2 400 000 ₽</span></li>
-      </ul>
-    </div>
-<div class="s-board__group">
-      <h3 class="s-board__title">По площади</h3>
-      <ul class="s-board__list">
-        <li class="s-board__row"><span class="s-board__name">Ремонт квартиры 50 кв. м под ключ</span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">1 250 000 ₽</span></li>
-        <li class="s-board__row"><span class="s-board__name">Ремонт квартиры 70 кв. м под ключ</span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">1 700 000 ₽</span></li>
-        <li class="s-board__row"><span class="s-board__name">Ремонт квартиры 100 кв. м под ключ</span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">2 400 000 ₽</span></li>
-      </ul>
-    </div>
-<div class="s-board__group">
-      <h3 class="s-board__title">Дизайн-проект</h3>
-      <ul class="s-board__list">
-        <li class="s-board__row"><span class="s-board__name">Эскизный дизайн-проект</span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">уточнить</span></li>
-        <li class="s-board__row"><span class="s-board__name">Стандартный дизайн-проект</span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">уточнить</span></li>
-        <li class="s-board__row"><span class="s-board__name">Полный дизайн-проект</span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">уточнить</span></li>
-      </ul>
-    </div></div>
-    <p class="s-note">Нужной услуги нет в списке – напишите или позвоните, назовём стоимость.</p>
-  </section>
-
-  <section class="s-section">
-    <header class="s-section__head"><h2>Как проходит</h2></header>
-    <ol class="s-steps">
-      <li class="s-steps__item"><span class="s-steps__n">01</span><h3>Написали или позвонили</h3><p>По телефону или в мессенджере.</p></li>
-      <li class="s-steps__item"><span class="s-steps__n">02</span><h3>Обсудили задачу</h3><p>Рассказываете, что хотите сделать в квартире.</p></li>
-      <li class="s-steps__item"><span class="s-steps__n">03</span><h3>Согласовали работы</h3><p>Обсуждаем состав работ и стоимость.</p></li>
-      <li class="s-steps__item"><span class="s-steps__n">04</span><h3>Договорились о сроках</h3><p>Определяем, когда начинаем и сколько это займёт.</p></li>
-    </ol>
-  </section>
-
-  <section class="s-photos" aria-label="Фото"><figure><img class="" src="assets/design.webp" alt="Визуализация гостиной с обеденной группой из дизайн-проекта" loading="lazy" decoding="async" style="object-position:50% 50%"><figcaption>Дизайн-проект</figcaption></figure><figure><img class="" src="assets/kitchen.webp" alt="Угловая кухня с белыми фасадами после ремонта" loading="lazy" decoding="async" style="object-position:50% 50%"><figcaption>Кухня</figcaption></figure><figure><img class="" src="assets/bath.webp" alt="Ванная со стеклянной душевой и круглым зеркалом" loading="lazy" decoding="async" style="object-position:50% 50%"><figcaption>Ванная</figcaption></figure></section>
-
-  <section class="s-section">
-    <header class="s-section__head"><h2>Что здесь есть</h2></header>
-    <ul class="s-promises">
-      <li><h3>Ремонт под ключ</h3><p>Квартиры и студии, в том числе вместе с дизайн-проектом.</p></li>
-      <li><h3>Дизайн-проект</h3><p>Планировка, зонирование и полный пакет чертежей для строителей.</p></li>
-      <li><h3>Понятная смета</h3><p>Объясняем, откуда и из чего берётся сумма.</p></li>
-      <li><h3>Порядок</h3><p>Соблюдаем закон тишины и убираем квартиру после ремонта.</p></li>
-    </ul>
-  </section>
-
-  <!-- ИИ консультант: витрина с примером работы -->
-  <section class="s-ai" id="ai-consultant">
-    <div class="s-ai__grid">
-      <div class="s-ai__copy">
-        <p class="s-eyebrow">ИИ консультант</p>
-        <h2>Отвечает сразу, даже когда офис закрыт</h2>
-        <p>Анна знает прайс, форматы дизайн проекта и порядок работ. Считает ориентир по квартире, отвечает на вопросы и передаёт заявку администратору.</p>
-        <ul class="s-ai__list">
-          <li>Считает стоимость по прайсу сайта</li>
-          <li>Понимает свободный текст: «двушка 62 квадрата под ключ»</li>
-          <li>Собирает заявку и отправляет её в WhatsApp</li>
-        </ul>
-        <div class="s-ai__actions">
-          <button class="s-btn" type="button" data-open-ai>Попробовать диалог</button>
-          <a class="s-link s-link--light" href="#booking">Записаться на замер</a>
-        </div>
-        <p class="s-ai__fine">Демо: чат работает на базе знаний сайта, без внешних сервисов.</p>
-      </div>
-      <figure class="s-ai__demo" aria-label="Пример диалога с ИИ консультантом">
-        <div class="demo-head">
-          <img src="assets/agent.webp" alt="" width="36" height="36" loading="lazy">
-          <div><b>Анна</b><span><i aria-hidden="true"></i>ИИ консультант · онлайн</span></div>
-        </div>
-        <div class="demo-body">
-          <p class="demo-b">Здравствуйте! Подскажу по ремонту и дизайну. Сколько комнат в квартире?</p>
-          <p class="demo-u">Двушка, 62 квадрата. Хочу под ключ, с дизайном</p>
-          <p class="demo-b">Две комнаты под ключ: <b>от 1 700 000 ₽</b>. Дизайн проект считаем отдельно: планировка, визуализации и чертежи для строителей.</p>
-          <p class="demo-u">Когда сможете посмотреть?</p>
-          <p class="demo-b">Запишу на замер. Оставьте телефон, администратор согласует день и время.</p>
-          <div class="demo-lead">
-            <div class="demo-lead__top">Заявка на замер <span>№ ЛБ 2417</span></div>
-            <div class="demo-lead__row"><span>Квартира</span><b>2 комнаты, 62 м²</b></div>
-            <div class="demo-lead__row"><span>Работы</span><b>Ремонт и дизайн</b></div>
-            <div class="demo-lead__row demo-lead__row--total"><span>Ориентир</span><b>от 1 700 000 ₽</b></div>
-          </div>
-        </div>
-        <figcaption>Пример работы: так консультант считает по прайсу и передаёт заявку</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="s-section">
-    <header class="s-section__head s-section__head--reviews"><h2>Отзывы с Яндекс.Карт</h2><p class="s-reviews__rating"><span class="s-reviews__num">4,3</span><span class="s-reviews__stars" role="img" style="--r: 4.3" aria-label="рейтинг 4,3 из 5"></span><span class="s-reviews__count">48 отзывов</span><a class="s-reviews__all" href="https://yandex.ru/maps/org/lebren/189787231507/reviews/" target="_blank" rel="noopener">Читать все отзывы на Яндекс.Картах</a></p></header>
-    <ul class="s-reviews">
-      <li><blockquote>«Обратилась к команде за дизайн-проектом небольшой студии. Специалисты предложили интересные идеи, грамотно зонировали пространство, что для меня было очень важно и подготовили полный пакт чертежей для строителей. Работали оперативно и профессионально»</blockquote><p class="s-reviews__who">Елизавета · 28 ноября 2025</p></li>
-      <li><blockquote>«Заказывали ремонт под ключ. Смета фиксированная и не растет по ходу работы. Мастера культурные и закон тишины соблюдали, поэтому скандалов с соседями не было. После ремонта квартиру убрали. Мы довольны, все отлично сделали.»</blockquote><p class="s-reviews__who">Анна Вдовина · 27 ноября 2024</p></li>
-      <li><blockquote>«Супер качественная работа в сроки. Умеют, практикуют. Материалы самые лучшие, мастера с опытом. Вторую квартиру делаем у них, проблем ноль, только удовольствие от результата.»</blockquote><p class="s-reviews__who">Егор Семенов · 17 декабря 2024</p></li>
-    </ul>
-    <p class="s-note">Отзывы с карточки на Яндекс.Картах, без правок.</p>
-  </section>
 
   <!-- Запись на замер -->
   <section class="s-book" id="booking">
@@ -271,6 +173,83 @@
     </div>
   </section>
 
+  <section class="s-section" id="prices">
+    <header class="s-section__head"><h2>Цены</h2><p>Ориентиры по стоимости ремонта под ключ. Точную смету составляем после обсуждения задачи.</p></header>
+    <div class="s-board"><div class="s-board__group">
+      <h3 class="s-board__title">Ремонт под ключ</h3>
+      <ul class="s-board__list">
+        <li class="s-board__row"><span class="s-board__name">Ремонт студии под ключ</span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">950 000 ₽</span></li>
+        <li class="s-board__row"><span class="s-board__name">Ремонт однокомнатной квартиры под ключ</span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">1 100 000 ₽</span></li>
+        <li class="s-board__row"><span class="s-board__name">Ремонт двухкомнатной квартиры</span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">1 700 000 ₽</span></li>
+        <li class="s-board__row"><span class="s-board__name">Ремонт трёхкомнатной квартиры под ключ</span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">2 400 000 ₽</span></li>
+      </ul>
+    </div>
+<div class="s-board__group">
+      <h3 class="s-board__title">По площади</h3>
+      <ul class="s-board__list">
+        <li class="s-board__row"><span class="s-board__name">Ремонт квартиры 50 кв. м под ключ</span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">1 250 000 ₽</span></li>
+        <li class="s-board__row"><span class="s-board__name">Ремонт квартиры 70 кв. м под ключ</span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">1 700 000 ₽</span></li>
+        <li class="s-board__row"><span class="s-board__name">Ремонт квартиры 100 кв. м под ключ</span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">2 400 000 ₽</span></li>
+      </ul>
+    </div>
+<div class="s-board__group">
+      <h3 class="s-board__title">Дизайн-проект</h3>
+      <ul class="s-board__list">
+        <li class="s-board__row"><span class="s-board__name">Эскизный дизайн-проект</span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">уточнить</span></li>
+        <li class="s-board__row"><span class="s-board__name">Стандартный дизайн-проект</span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">уточнить</span></li>
+        <li class="s-board__row"><span class="s-board__name">Полный дизайн-проект</span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">уточнить</span></li>
+      </ul>
+    </div></div>
+    <p class="s-note">Нужной услуги нет в списке – напишите или позвоните, назовём стоимость.</p>
+  </section>
+
+  <section class="s-section">
+    <header class="s-section__head"><h2>Как проходит</h2></header>
+    <ol class="s-steps">
+      <li class="s-steps__item"><span class="s-steps__n">01</span><h3>Написали или позвонили</h3><p>По телефону или в мессенджере.</p></li>
+      <li class="s-steps__item"><span class="s-steps__n">02</span><h3>Обсудили задачу</h3><p>Рассказываете, что хотите сделать в квартире.</p></li>
+      <li class="s-steps__item"><span class="s-steps__n">03</span><h3>Согласовали работы</h3><p>Обсуждаем состав работ и стоимость.</p></li>
+      <li class="s-steps__item"><span class="s-steps__n">04</span><h3>Договорились о сроках</h3><p>Определяем, когда начинаем и сколько это займёт.</p></li>
+    </ol>
+  </section>
+
+  <section class="s-photos" aria-label="Фото"><figure><img class="" src="assets/design.webp" alt="Визуализация гостиной с обеденной группой из дизайн-проекта" loading="lazy" decoding="async" style="object-position:50% 50%"><figcaption>Дизайн-проект</figcaption></figure><figure><img class="" src="assets/kitchen.webp" alt="Угловая кухня с белыми фасадами после ремонта" loading="lazy" decoding="async" style="object-position:50% 50%"><figcaption>Кухня</figcaption></figure><figure><img class="" src="assets/bath.webp" alt="Ванная со стеклянной душевой и круглым зеркалом" loading="lazy" decoding="async" style="object-position:50% 50%"><figcaption>Ванная</figcaption></figure></section>
+
+  <!-- Идеи для интерьера: фото с бесплатного фотостока -->
+  <section class="s-section s-gallery" aria-labelledby="gallery-title">
+    <header class="s-section__head">
+      <h2 id="gallery-title">Идеи для интерьера</h2>
+      <p>Примеры современных решений: свет, дерево и спокойные цвета. Такие идеи обсуждаем на замере и переносим в дизайн проект.</p>
+    </header>
+    <ul class="s-gallery__grid">
+      <li><figure><img src="assets/design-living.webp" alt="Светлая гостиная с растениями и мягким диваном" width="1200" height="900" loading="lazy" decoding="async"><figcaption>Гостиная с растениями</figcaption></figure></li>
+      <li><figure><img src="assets/design-open.webp" alt="Кухня и гостиная в одном пространстве с деревянной стеной" width="1200" height="900" loading="lazy" decoding="async"><figcaption>Кухня гостиная в одном пространстве</figcaption></figure></li>
+      <li><figure><img src="assets/design-warm.webp" alt="Гостиная с серым диваном, деревянным столом и тёплым светом" width="1200" height="900" loading="lazy" decoding="async"><figcaption>Тёплая гостиная с деревом</figcaption></figure></li>
+      <li><figure><img src="assets/design-chair.webp" alt="Жёлтое кресло у окна и светильник с латунной стойкой" width="1200" height="900" loading="lazy" decoding="async"><figcaption>Акцентное кресло</figcaption></figure></li>
+    </ul>
+    <p class="s-note">Фотографии интерьеров для примера: Unsplash, свободная лицензия.</p>
+  </section>
+
+  <section class="s-section">
+    <header class="s-section__head"><h2>Что здесь есть</h2></header>
+    <ul class="s-promises">
+      <li><h3>Ремонт под ключ</h3><p>Квартиры и студии, в том числе вместе с дизайн-проектом.</p></li>
+      <li><h3>Дизайн-проект</h3><p>Планировка, зонирование и полный пакет чертежей для строителей.</p></li>
+      <li><h3>Понятная смета</h3><p>Объясняем, откуда и из чего берётся сумма.</p></li>
+      <li><h3>Порядок</h3><p>Соблюдаем закон тишины и убираем квартиру после ремонта.</p></li>
+    </ul>
+  </section>
+
+  <section class="s-section">
+    <header class="s-section__head s-section__head--reviews"><h2>Отзывы с Яндекс.Карт</h2><p class="s-reviews__rating"><span class="s-reviews__num">4,3</span><span class="s-reviews__stars" role="img" style="--r: 4.3" aria-label="рейтинг 4,3 из 5"></span><span class="s-reviews__count">48 отзывов</span><a class="s-reviews__all" href="https://yandex.ru/maps/org/lebren/189787231507/reviews/" target="_blank" rel="noopener">Читать все отзывы на Яндекс.Картах</a></p></header>
+    <ul class="s-reviews">
+      <li><blockquote>«Обратилась к команде за дизайн-проектом небольшой студии. Специалисты предложили интересные идеи, грамотно зонировали пространство, что для меня было очень важно и подготовили полный пакт чертежей для строителей. Работали оперативно и профессионально»</blockquote><p class="s-reviews__who">Елизавета · 28 ноября 2025</p></li>
+      <li><blockquote>«Заказывали ремонт под ключ. Смета фиксированная и не растет по ходу работы. Мастера культурные и закон тишины соблюдали, поэтому скандалов с соседями не было. После ремонта квартиру убрали. Мы довольны, все отлично сделали.»</blockquote><p class="s-reviews__who">Анна Вдовина · 27 ноября 2024</p></li>
+      <li><blockquote>«Супер качественная работа в сроки. Умеют, практикуют. Материалы самые лучшие, мастера с опытом. Вторую квартиру делаем у них, проблем ноль, только удовольствие от результата.»</blockquote><p class="s-reviews__who">Егор Семенов · 17 декабря 2024</p></li>
+    </ul>
+    <p class="s-note">Отзывы с карточки на Яндекс.Картах, без правок.</p>
+  </section>
+
   <section class="s-section" id="contacts">
     <header class="s-section__head"><h2>Контакты</h2></header>
     <div class="s-contacts">
@@ -327,13 +306,12 @@
 <script src="booking.js" defer></script>
 <script src="ai-consultant.js" defer></script>
 <script>
-  // кружок консультанта прячется, пока на экране форма записи или витрина ИИ
+  // кружок консультанта прячется, пока на экране форма записи
   (function () {
     var a = document.querySelector('.agent');
     if (!a || !('IntersectionObserver' in window)) return;
-    var form = document.getElementById('booking'), ai = document.getElementById('ai-consultant');
+    var form = document.getElementById('booking');
     if (form) new IntersectionObserver(function (es) { a.classList.toggle('is-away', es[0].isIntersecting); }, { rootMargin: '0px 0px -90px 0px' }).observe(form);
-    if (ai) new IntersectionObserver(function (es) { a.classList.toggle('is-away-ai', es[0].isIntersecting); }, { threshold: .35 }).observe(ai);
     // подсказка не закрывает текст первого экрана: показываем её после блока фактов
     var facts = document.querySelector('.s-facts');
     var quiet = function () {

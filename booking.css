@@ -3,7 +3,7 @@
    --c-ink-soft, --c-accent, --c-accent-ink, --f-display, --f-text. */
 
 .s-book {
-  margin-top: clamp(48px, 7vw, 88px);
+  margin-top: clamp(32px, 4vw, 56px);
   margin-inline: calc(50% - 50vw);
   padding: clamp(44px, 6vw, 76px) max(var(--gut), calc(50vw - var(--wrap) / 2 + var(--gut)));
   background: var(--c-surface);
@@ -405,9 +405,16 @@
 .s-contacts dt { color: #55605c; }
 
 @media (max-width: 900px) {
-  .s-book__grid { grid-template-columns: 1fr; gap: 30px; }
+  .s-book__grid { grid-template-columns: 1fr; gap: 0; }
+  .s-book__copy { display: contents; }
   .s-book__copy h2 { max-width: none; }
-  .s-book__steps { grid-template-columns: 1fr; }
+  .s-book__copy > .s-eyebrow { order: 1; }
+  .s-book__copy > h2 { order: 2; }
+  .s-book__copy > .s-book__lead { order: 3; }
+  .s-book__card { order: 4; margin-top: 24px; }
+  .s-book__steps { order: 5; grid-template-columns: 1fr; }
+  .s-book__alt { order: 6; }
+  .s-book__trust { order: 7; }
 }
 @media (max-width: 560px) {
   .s-book__card { padding: 18px 15px; }
